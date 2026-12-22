@@ -14,7 +14,7 @@ npm run dev
 
 ## Supabase setup (required)
 
-1. In the SQL editor, run `supabase/migrations/0001_init.sql` once. All tables, functions and the storage bucket use an `ra_` / `ra-` prefix, so it can share a project with other apps.
+1. In the SQL editor, run `supabase/migrations/0001_init.sql` once, then `supabase/migrations/0002_grants.sql`. All tables, functions and the storage bucket use an `ra_` / `ra-` prefix, so it can share a project with other apps.
 2. Authentication > URL Configuration > Redirect URLs: add `https://YOUR-DOMAIN/auth/callback**` (and `http://localhost:3000/auth/callback**`). If this project also serves another app, leave its Site URL alone.
 3. Email confirmation is currently off in the project, so new accounts are signed in immediately. Consider turning it on before launch.
 4. Password reset and confirmation emails use the project's email settings. Configure custom SMTP for production.
