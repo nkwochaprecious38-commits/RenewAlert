@@ -370,3 +370,15 @@ create policy ra_files_add on storage.objects for insert to authenticated
   with check (bucket_id = 'ra-contracts' and public.ra_role(((storage.foldername(name))[1])::uuid) in ('owner','admin','member'));
 create policy ra_files_del on storage.objects for delete to authenticated
   using (bucket_id = 'ra-contracts' and public.ra_role(((storage.foldername(name))[1])::uuid) in ('owner','admin','member'));
+
+-- Contact form: anyone may write, nobody can read through the API.
+create table public.ra_leads (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 120),
+  email text not null check (char_length(email) between 3 and 200 and position('@' in email) > 1),
+  company text not null default '' check (char_length(company) <= 120),
+  message text not null check (char_length(message) between 1 and 4000),
+  created_at timestamptz not null default now()
+);
+alter table public.ra_leads enable row level security;
+create policy submit on public.ra_leads for insert to anon, authenticated with check (true);

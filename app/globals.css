@@ -1,15 +1,19 @@
 @import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "./site.css";
 
 @theme {
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-ink: #0f172a;
+  --color-brand: #4a3df5;
+  --color-brand-dark: #3529c9;
+  --color-ink: #0b0930;
+  --color-accent: #f96425;
+  --color-night: #02001a;
   --color-muted: #5b6478;
   --color-surface: #f6f7fb;
   --color-line: #e3e6ee;
 }
 
-body { color: var(--color-ink); background: #fff; font-family: ui-sans-serif, system-ui, sans-serif; }
+body { color: var(--color-ink); background: #fff; font-family: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif; }
 @layer components {
   .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-default disabled:opacity-60; }
   .btn-2 { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-brand hover:text-brand disabled:opacity-60; }

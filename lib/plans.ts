@@ -5,15 +5,15 @@ export const PLANS = [
   { id: "starter", name: "Starter", price: 47, contracts: 50, ai: 50, seats: 3,
     link: process.env.NEXT_PUBLIC_STRIPE_LINK_STARTER,
     blurb: "For small teams that need every renewal date in one place.",
-    features: ["Contract repository and file storage", "Renewal and notice-date alerts", "Calendar export", "Templates and drafting", "E-signature links"] },
+    features: ["Repository, renewal alerts and calendar export", "Requests, drafting and approvals", "E-signature links", "Reports and CSV export"] },
   { id: "growth", name: "Growth", price: 57, contracts: 250, ai: 250, seats: 10,
     link: process.env.NEXT_PUBLIC_STRIPE_LINK_GROWTH,
     blurb: "For growing companies managing contracts across departments.",
-    features: ["Everything in Starter", "Intake requests and assignments", "Approval workflows", "Portfolio reports and CSV export", "Larger AI allowance"] },
+    features: ["Every workspace feature", "Five times the contracts and AI actions of Starter", "Room for several departments"] },
   { id: "business", name: "Business", price: 97, contracts: 2000, ai: 1000, seats: 50,
     link: process.env.NEXT_PUBLIC_STRIPE_LINK_BUSINESS,
     blurb: "For organisations with a large contract portfolio.",
-    features: ["Everything in Growth", "Up to 50 team members", "Up to 2,000 contracts", "Highest AI allowance"] },
+    features: ["Every workspace feature", "For large portfolios and teams", "Highest AI allowance"] },
 ] as const;
 
 export const LIMITS: Record<PlanId, { contracts: number; ai: number; seats: number }> = {

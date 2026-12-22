@@ -55,7 +55,14 @@ npm ci && npm run build && npx pm2 start npm --name renewalert -- start
 
 Then point Nginx at port 3000 and enable HTTPS. Allow request bodies of at least 11 MB (`client_max_body_size 11m;`).
 
+## Contact form
+
+Messages from `/contact` are stored in the `ra_leads` table. Read them in the Supabase table editor; no email is sent.
+
 ## Known limits
+
+- Plans differ only by contract, seat and AI limits.
+- Approval before signature is checked by the app, not by the database.
 
 - Reminders appear in the app and as calendar exports. No email is sent (no email provider configured).
 - Signing links and invitations are copied and sent by you.

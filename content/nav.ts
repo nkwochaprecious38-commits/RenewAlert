@@ -1,0 +1,15 @@
+export type Link = [label: string, href: string, note?: string];
+export const MENUS: { label: string; links: Link[] }[] = [
+  { label: "Why RenewAlert", links: [["Why RenewAlert", "/why-renewalert", "What makes the approach different"], ["Security", "/security", "How your data is protected"], ["Integrations", "/integrations", "The tools it works with"], ["Ask AI", "/ask-ai", "Answers from your own contracts"]] },
+  { label: "Platform", links: [["Platform overview", "/products"], ["Contract repository", "/contract-repository"], ["Contract intelligence", "/contract-intelligence"], ["Renewal management", "/contract-intelligence/contract-renewal-management-software"], ["AI legal assistant", "/ai-legal-assistant"], ["Contract automation", "/contract-automation"], ["E-signature", "/e-signature-software"], ["Requests and tasks", "/legal-project-management"], ["Dashboards", "/contract-intelligence/dashboards"], ["Analytics", "/contract-intelligence/analytics"]] },
+  { label: "Solutions", links: [["Legal", "/solutions/legal"], ["Procurement", "/solutions/procurement"], ["Finance", "/solutions/finance"], ["Sales", "/solutions/sales"], ["Vendor management", "/solutions/vendor-management"], ["Contract review", "/solutions/contract-review"], ["Contract storage", "/solutions/contract-storage"], ["Deal acceleration", "/solutions/deal-acceleration"], ["Data privacy", "/solutions/data-privacy-compliance"], ["Fundraising and M&A", "/solutions/fundraising-and-ma"], ["Crisis management", "/solutions/crisis-management"]] },
+  { label: "Resources", links: [["Library", "/library", "Practical guides"], ["Help and support", "/support", "How to use each feature"]] },
+  { label: "Company", links: [["About us", "/about-us"], ["Careers", "/careers"], ["Contact us", "/contact"]] },
+];
+export const FOOTER: [string, Link[]][] = [
+  ["Products", [["Ask AI", "/ask-ai"], ["Contract Intelligence", "/contract-intelligence"], ["AI Legal Assistant", "/ai-legal-assistant"], ["Automation & Workflows", "/contract-automation"], ["Templates & Drafting", "/ai-legal-assistant/contract-drafting-software"], ["Analytics & Reporting", "/contract-intelligence/analytics"], ["AI & Integrations", "/integrations"]]],
+  ["Solutions", [["Crisis Management", "/solutions/crisis-management"], ["Contract Review", "/solutions/contract-review"], ["Contract Storage", "/solutions/contract-storage"], ["Data Privacy & Compliance", "/solutions/data-privacy-compliance"], ["Deal Acceleration", "/solutions/deal-acceleration"], ["Mergers & Acquisitions", "/solutions/fundraising-and-ma"], ["Vendor Management", "/solutions/vendor-management"]]],
+  ["Department", [["Legal", "/solutions/legal"], ["Procurement", "/solutions/procurement"], ["Finance", "/solutions/finance"], ["Sales", "/solutions/sales"]]],
+  ["Resources", [["Library", "/library"], ["Help Center", "/support"], ["Security", "/security"]]],
+  ["Company", [["About Us", "/about-us"], ["Careers", "/careers"], ["Contact Us", "/contact"], ["Pricing", "/pricing"], ["Why RenewAlert", "/why-renewalert"]]],
+];
