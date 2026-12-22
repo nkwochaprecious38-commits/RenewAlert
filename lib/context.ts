@@ -12,9 +12,9 @@ export const getContext = cache(async () => {
 
   const membership = () => supabase.from("ra_members")
     .select("org_id, role, full_name, ra_organizations(id, name, plan, subscription_status)")
-    .eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    .eq("user_id", user.id).order("created_at", { ascending: false }).limit(1);
 
-  let { data, error } = await membership();
+  let { data, error } = await membership().maybeSingle();
   if (error) redirect("/setup-required");
   if (!data) {
     const meta = user.user_metadata ?? {};
@@ -23,7 +23,9 @@ export const getContext = cache(async () => {
       p_full_name: String(meta.full_name || ""),
     });
     if (created.error) redirect("/setup-required");
-    ({ data } = await membership());
+    // The extra filter changes the URL: Next.js would otherwise replay the earlier empty GET.
+    ({ data } = await membership().eq("org_id", created.data as string).maybeSingle());
+    if (!data) redirect("/setup-required");
   }
   const org = data!.ra_organizations as unknown as { id: string; name: string; plan: PlanId; subscription_status: string };
   return { supabase, user, org, role: data!.role as Role, fullName: data!.full_name as string };

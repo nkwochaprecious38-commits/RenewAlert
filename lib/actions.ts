@@ -1,9 +1,13 @@
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { canEdit, getContext, isAdmin } from "./context";
 
 /** Redirects back with a message. Never returns. */
 export const fail = (path: string, message: string): never => redirect(`${path}?error=${encodeURIComponent(message)}`);
-export const done = (path: string, message: string): never => redirect(`${path}?ok=${encodeURIComponent(message)}`);
+export const done = (path: string, message: string): never => {
+  revalidatePath("/app", "layout"); // the header and sidebar show workspace data too
+  redirect(`${path}?ok=${encodeURIComponent(message)}`);
+};
 
 export async function editor(path: string) {
   const ctx = await getContext();
