@@ -45,6 +45,8 @@ Set `GEMINI_API_KEY`. Without it, AI extraction, drafting help and Ask AI are di
 
 ## Deploy to Hostinger
 
+The build uses Webpack (`next build --webpack`) because Hostinger's Linux is too old for Turbopack. Keep that flag.
+
 **Node.js web app (hPanel):** import this repository, choose Next.js, Node 22, build command `npm run build`, start command `npm start`, and add the environment variables before the first build.
 
 **VPS:**
